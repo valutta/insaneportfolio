@@ -1,0 +1,224 @@
+@import "tailwindcss";
+
+:root {
+  --neon-green: #39ff14;
+  --neon-pink: #ff00ff;
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+@theme inline {
+  --color-neon-green: var(--neon-green);
+  --color-neon-pink: var(--neon-pink);
+
+  --animate-vibrate: vibrate 0.3s linear infinite;
+  --animate-progress-bar: progress 3s ease-in-out forwards;
+  --animate-glitch: glitch 1s linear infinite;
+
+  @keyframes vibrate {
+    0% {
+      transform: translate(0);
+    }
+
+    20% {
+      transform: translate(-2px, 2px);
+    }
+
+    40% {
+      transform: translate(-2px, -2px);
+    }
+
+    60% {
+      transform: translate(2px, 2px);
+    }
+
+    80% {
+      transform: translate(2px, -2px);
+    }
+
+    100% {
+      transform: translate(0);
+    }
+  }
+
+  @keyframes progress {
+    0% {
+      width: 0%;
+    }
+
+    10% {
+      width: 5%;
+    }
+
+    50% {
+      width: 5%;
+    }
+
+    60% {
+      width: 80%;
+    }
+
+    100% {
+      width: 100%;
+    }
+  }
+}
+
+body {
+  background-color: #000;
+  color: #fff;
+  overflow-x: hidden;
+  /* Prevent horizontal scrollbar from history spam */
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--neon-green);
+  border: 2px solid #000;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--neon-pink);
+}
+
+/* Glitch Effect Utility */
+.glitch {
+  position: relative;
+}
+
+.glitch::before,
+.glitch::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.glitch::before {
+  left: 2px;
+  text-shadow: -1px 0 var(--neon-pink);
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim-1 5s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+  left: -2px;
+  text-shadow: -1px 0 var(--neon-green);
+  clip: rect(44px, 450px, 56px, 0);
+  animation: glitch-anim-2 5s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim-1 {
+  0% {
+    clip: rect(20px, 9999px, 10px, 0);
+  }
+
+  20% {
+    clip: rect(60px, 9999px, 80px, 0);
+  }
+
+  40% {
+    clip: rect(10px, 9999px, 90px, 0);
+  }
+
+  60% {
+    clip: rect(80px, 9999px, 20px, 0);
+  }
+
+  80% {
+    clip: rect(30px, 9999px, 50px, 0);
+  }
+
+  100% {
+    clip: rect(90px, 9999px, 10px, 0);
+  }
+}
+
+@keyframes glitch-anim-2 {
+  0% {
+    clip: rect(90px, 9999px, 10px, 0);
+  }
+
+  20% {
+    clip: rect(10px, 9999px, 30px, 0);
+  }
+
+  40% {
+    clip: rect(50px, 9999px, 80px, 0);
+  }
+
+  60% {
+    clip: rect(20px, 9999px, 60px, 0);
+  }
+
+  80% {
+    clip: rect(80px, 9999px, 10px, 0);
+  }
+
+  100% {
+    clip: rect(60px, 9999px, 90px, 0);
+  }
+}
+
+/* HOSTILE RESPONSIVENESS */
+
+/* Tablet / Weird Laptop size - The "Squeeze" */
+@media (max-width: 1024px) {
+  body {
+    transform: rotate(1deg);
+    /* Slight tilt to annoy */
+    filter: contrast(1.5);
+    /* Way too much contrast */
+  }
+}
+
+/* Mobile - The "Microscope" */
+@media (max-width: 768px) {
+  html {
+    font-size: 4px !important;
+    /* Tiny text */
+  }
+
+  body {
+    width: 300vw;
+    /* Force horizontal scroll */
+    overflow-x: scroll !important;
+    background-color: #1a0505;
+    /* Unpleasant dark red tint */
+  }
+
+  * {
+    cursor: wait !important;
+    /* Permanent loading cursor on mobile */
+  }
+}
+
+/* Random Breakpoint Chaos */
+@media (max-width: 731px) {
+
+  h1,
+  h2,
+  h3 {
+    display: none !important;
+    /* Hide headings at this specific width */
+  }
+}
+
+@media (max-width: 400px) {
+
+  /* Foldable phones or old phones */
+  body {
+    transform: scaleY(-1);
+    /* Upside down */
+  }
+}
